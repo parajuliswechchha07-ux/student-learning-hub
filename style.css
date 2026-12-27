@@ -1,32 +1,255 @@
-body { margin: 0; font-family: Arial; background: #f4f6f8; }
-img, video { width: 100%; }
+:root {
+  --indigo: #2b3990;
+  --indigo-dark: #1e2870;
+  --lavender: #fbfaf7;
+  --gold: #e8b923;
+  --text: #2a2f45;
+  --muted: #62687d;
+  --line: #e3e1f0;
+  --card: #ffffff;
+  --max: 1200px;
+  --gutter: max(24px, calc((100% - var(--max)) / 2));
+}
 
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--lavender);
+}
+
+img, video { display: block; width: 100%; }
+audio { width: 100%; }
+
+a { color: var(--indigo); }
+a:hover { color: var(--indigo-dark); }
+
+a:focus-visible,
+video:focus-visible,
+audio:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
 header {
   display: flex;
-  flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  padding: 10px 30px;
-  background: #0f3d5c;
-  color: white;
+  gap: 12px 24px;
+  padding: 14px var(--gutter);
+  background: #fff;
+  border-bottom: 1px solid var(--line);
 }
-nav { display: flex; gap: 20px; }
-nav a { color: white; }
-nav a:hover { color: yellow; }
 
-.layout { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; padding: 20px; }
-.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
-article, aside { background: white; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
-article:hover { box-shadow: 0 5px 15px #ccc; }
-footer { grid-column: span 2; text-align: center; padding: 10px; background: #0f3d5c; color: white; }
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--indigo);
+}
 
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+nav a:hover {
+  color: var(--indigo);
+  border-bottom-color: var(--indigo);
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(250px, 1fr);
+  gap: 32px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 40px 24px;
+  align-items: start;
+}
+
+section { margin-bottom: 56px; }
+section:last-child { margin-bottom: 0; }
+
+/* centered headings with a small gold bar, like the college site */
+main h2 {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+main h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+/* ---------- Course cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+article {
+  --c: var(--indigo);
+  --tint: #eef1fb;
+  display: flex;
+  flex-direction: column;
+  background: var(--tint);
+  border: 1px solid var(--tint);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+article:nth-child(1) { --c: #3b5fcf; --tint: #eef1fb; }
+article:nth-child(2) { --c: #c2553b; --tint: #fbf1ee; }
+article:nth-child(3) { --c: #23786a; --tint: #e9f4f1; }
+
+article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(43, 57, 144, 0.12);
+}
+
+article img {
+  height: 160px;
+  object-fit: cover;
+}
+
+article h3 {
+  margin: 16px 18px 6px;
+  font-size: 1.2rem;
+  color: var(--c);
+}
+
+article p {
+  margin: 0 18px 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+/* level line becomes an outlined pill */
+article p:last-of-type {
+  align-self: flex-start;
+  margin: auto 18px 18px;
+  padding: 3px 14px;
+  border: 1px solid var(--c);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--c);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ---------- Lessons ---------- */
+figure {
+  margin: 0 0 20px;
+  padding: 18px;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+figure video { border-radius: 8px; background: #000; }
+
+figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Resources ---------- */
+main ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+main li { padding: 14px 20px; }
+main li + li { border-top: 1px solid var(--line); }
+main li a { font-weight: 600; text-decoration: none; }
+main li a:hover { text-decoration: underline; }
+
+/* ---------- Sidebar ---------- */
+aside {
+  position: sticky;
+  top: 16px;
+  padding: 22px;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+aside h2 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--gold);
+  font-size: 1.1rem;
+  color: var(--indigo);
+}
+
+aside ul { margin: 0 0 14px; padding: 0; list-style: none; }
+
+aside li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+aside p { margin: 0 0 26px; font-size: 0.95rem; }
+aside p:last-child { margin-bottom: 0; }
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 28px var(--gutter);
+  background: #1c1c1e;
+  color: #e6e6ea;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer p { margin: 0; }
+
+/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
-  .cards { grid-template-columns: 1fr 1fr; }
+  .layout { grid-template-columns: 1fr; padding: 28px 16px; }
+  aside { position: static; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
+  header { flex-direction: column; align-items: flex-start; }
   .cards { grid-template-columns: 1fr; }
+  main h2 { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  article:hover { transform: none; }
 }
